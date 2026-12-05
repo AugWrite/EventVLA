@@ -1,0 +1,54 @@
+name: Publish project website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: project-website
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync the static website to gh-pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch origin gh-pages
+            git worktree add --detach /tmp/eventvla-pages origin/gh-pages
+          else
+            git worktree add --detach /tmp/eventvla-pages
+            git -C /tmp/eventvla-pages switch --orphan gh-pages
+            git -C /tmp/eventvla-pages rm -rf .
+          fi
+          rsync -a --delete --exclude=.git site/ /tmp/eventvla-pages/
+          git -C /tmp/eventvla-pages add --all
+          if ! git -C /tmp/eventvla-pages diff --cached --quiet; then
+            git -C /tmp/eventvla-pages commit -m "Publish project website from ${GITHUB_SHA}"
+            git -C /tmp/eventvla-pages push origin HEAD:gh-pages
+          fi
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

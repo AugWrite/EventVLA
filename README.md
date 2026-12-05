@@ -6,6 +6,10 @@ EventVLA predicts the 3D tool-center-point (TCP) position of each arm's next gri
 
 ![EventVLA overview](assets/architecture.png)
 
+## Project website
+
+[Explore the EventVLA project page](https://augwrite.github.io/EventVLA/) for the method, interactive results, and demonstration analysis. Website source is in [`site/`](site/); see [website maintenance instructions](docs/website.md).
+
 ## Release status
 
 This repository is being prepared for the EventVLA code release. Implementation and usage instructions will be added here as they become available.
@@ -27,7 +31,8 @@ This repository is being prepared for the EventVLA code release. Implementation 
 ```text
 EventVLA/
 ├── assets/     # Figures used in this README
-└── docs/       # Paper, dataset, and release information
+├── docs/       # Paper, dataset, and release information
+└── site/       # GitHub Pages project website
 ```
 
 Training, evaluation, and data preparation instructions will accompany the implementation.
