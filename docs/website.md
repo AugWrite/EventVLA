@@ -24,7 +24,7 @@ Open `http://localhost:8000`.
 
 ## GitHub Pages
 
-The published files live at the root of `gh-pages`. The deployment workflow republishes `site/` when it changes on `main`.
+The published files live at the root of `gh-pages`. The deployment workflow republishes `site/` when it changes on `main`, then requests the native branch-based Pages build. Deployment stays on the repository's permitted `gh-pages` branch.
 
 If Pages is not enabled yet, open repository **Settings → Pages**, select **Deploy from a branch**, choose **gh-pages** and **/(root)**, and save.
 
