@@ -42,12 +42,16 @@ function renderTaskChart() {
 function renderTasks() {
   const gallery=$('#task-gallery');gallery.replaceChildren();
   for(const task of tasks.filter(t=>state.filter==='all'||t.group===state.filter)) {
-    const card=document.createElement('article'); card.className='task-card';
-    const img=document.createElement('img');img.src='assets/'+task.id+'.webp';img.alt=text(task.en+' in the RoboDojo simulation',task.zh+'的 RoboDojo 仿真场景');img.width=640;img.height=400;img.loading='lazy';
+    const card=document.createElement('article'); card.className='task-card video-card';
+    const trigger=document.createElement('button');trigger.className='library-trigger';trigger.type='button';trigger.dataset.clip=task.id;trigger.setAttribute('aria-label',text('Watch '+task.en, '播放'+task.zh));
+    const img=document.createElement('img');img.src='assets/motion/'+task.id+'.jpg';img.alt=text(task.en+' historical simulation rollout',task.zh+'的历史仿真运行');img.width=640;img.height=480;img.loading='lazy';
+    const icon=document.createElement('span');icon.className='library-play';icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>';
+    const duration=document.createElement('span');duration.className='library-duration';const clip=motionData.find(x=>x.id===task.id);duration.textContent=clip?formatDuration(clip.duration):text('Full rollout','完整录像');
+    trigger.append(img,icon,duration);trigger.addEventListener('click',()=>openClip(task.id));
     const title=document.createElement('div');title.className='task-title';
     const h=document.createElement('h3');h.textContent=text(task.en,task.zh);
     const tag=document.createElement('span');tag.textContent=task.group==='precision'?text('Precision','精密操作'):text('Generalization','空间泛化');title.append(h,tag);
-    const description=document.createElement('p');description.textContent=task.description[state.language==='zh'?1:0];card.append(img,title,description);gallery.append(card);
+    const description=document.createElement('p');description.textContent=task.description[state.language==='zh'?1:0];card.append(trigger,title,description);gallery.append(card);
   }
   for(const b of document.querySelectorAll('[data-filter]')) {const active=b.dataset.filter===state.filter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));}
 }
@@ -81,7 +85,7 @@ function setLanguage(language) {
   state.language=language;document.documentElement.lang=language==='zh'?'zh-CN':'en';
   document.querySelectorAll('[data-en][data-zh]').forEach(el=>{el.innerHTML=language==='zh'?el.dataset.zh:el.dataset.en;});
   $('#language').textContent=language==='zh'?'EN':'中文';$('#language').setAttribute('aria-label',language==='zh'?'Switch to English':'切换为中文');
-  renderAggregate();renderTaskSelect();renderTasks();renderPhase();applyResources();
+  renderAggregate();renderTaskSelect();renderTasks();renderPhase();applyResources();updateMotionButton();updateClipLabels();
   try{localStorage.setItem('eventvla-language',language);}catch{}
 }
 $('#language').addEventListener('click',()=>setLanguage(state.language==='en'?'zh':'en'));
@@ -95,5 +99,44 @@ $('#jump-release').addEventListener('click',async()=>{
  try {if(video.readyState<1)await new Promise((resolve,reject)=>{video.addEventListener('loadedmetadata',resolve,{once:true});video.addEventListener('error',reject,{once:true});video.load();});video.currentTime=18.8;await video.play();}catch {video.controls=true;}
 });
 $('#copy-citation').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#citation-text').textContent);$('#copy-status').textContent=text('Copied.','已复制。');}catch{$('#copy-status').textContent=text('Please select and copy the citation above.','请选中并复制上方引用内容。');}});
+
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let motionPaused=reducedMotion.matches;
+let motionData=[];
+let selectedClip=null;
+let wallVisible=false;
+const wall=$('.motion-wall');
+const dialog=$('#video-dialog');
+const clipPlayer=$('#clip-player');
+function formatDuration(seconds){const s=Math.round(seconds);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function updateMotionButton(){const b=$('#motion-toggle');b.setAttribute('aria-pressed',String(motionPaused));b.setAttribute('aria-label',text(motionPaused?'Play video previews':'Pause video previews',motionPaused?'播放视频预览':'暂停视频预览'));b.querySelector('span').textContent=text(motionPaused?'Play previews':'Pause',motionPaused?'播放预览':'暂停');b.classList.toggle('is-paused',motionPaused);}
+function syncWall(){
+  wall.querySelectorAll('video').forEach(video=>{
+    if(wallVisible&&!motionPaused&&!dialog.open&&!document.hidden){
+      if(!video.getAttribute('src')){video.src=video.dataset.src;video.load();}
+      video.play().catch(()=>{});
+    }else video.pause();
+  });updateMotionButton();
+}
+function updateClipLabels(){
+ if(!selectedClip)return;const task=tasks.find(t=>t.id===selectedClip);const clip=motionData.find(t=>t.id===selectedClip);
+ $('#clip-title').textContent=task?text(task.en,task.zh):selectedClip;
+ $('#clip-outcome').textContent=clip?text('Recorded outcome: '+(clip.recordedSuccess?'success':'unsuccessful'),'记录结果：'+(clip.recordedSuccess?'成功':'未成功')):'';
+}
+function openClip(id){
+ selectedClip=id;updateClipLabels();clipPlayer.src='assets/motion/'+id+'.mp4';clipPlayer.poster='assets/motion/'+id+'.jpg';
+ if(!dialog.open)dialog.showModal();document.body.classList.add('dialog-open');syncWall();$('#demo-video').pause();clipPlayer.play().catch(()=>{});
+}
+function closeClip(){if(dialog.open)dialog.close();}
+$('#close-video').addEventListener('click',closeClip);
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeClip();}});
+dialog.addEventListener('close',()=>{clipPlayer.pause();clipPlayer.removeAttribute('src');clipPlayer.load();document.body.classList.remove('dialog-open');syncWall();});
+for(const button of wall.querySelectorAll('[data-clip]'))button.addEventListener('click',()=>openClip(button.dataset.clip));
+$('#motion-toggle').addEventListener('click',()=>{motionPaused=!motionPaused;syncWall();});
+const wallObserver=new IntersectionObserver(entries=>{wallVisible=entries.some(e=>e.isIntersecting);syncWall();},{threshold:.08});wallObserver.observe(wall);
+document.addEventListener('visibilitychange',syncWall);
+reducedMotion.addEventListener('change',e=>{if(e.matches){motionPaused=true;syncWall();}});
+fetch('assets/motion/manifest.json').then(r=>{if(!r.ok)throw Error('No media manifest');return r.json();}).then(data=>{motionData=data;renderTasks();updateClipLabels();}).catch(()=>{});
+
 let initial='en';try{if(localStorage.getItem('eventvla-language')==='zh')initial='zh';}catch{}setLanguage(initial);
 fetch('resources.json').then(r=>{if(!r.ok)throw new Error('Resources unavailable');return r.json();}).then(data=>{state.resources=data;applyResources();}).catch(()=>{});

@@ -26,3 +26,13 @@ This footage illustrates a recorded demonstration, not an evaluation rollout or 
 The research backup contains implementation notes for fixed-future TCP prediction, event selection, horizon and tail handling, and onset ablations, as well as a research retrospective. These materials informed the explanatory organization of the page. Earlier experiment summaries are historical and are not substituted for the current manuscript's reported results.
 
 The research notes, internal logs, infrastructure details, and unreleased implementation are not included in this website release.
+
+## Nine-task rollout library
+
+The film wall and task library use nine historical Fixed–TCP policy rollouts from the 60k checkpoint, recovered from the research backup's offline evaluation archive. These recordings are **not** rollouts of the EventVLA G–next–mask main checkpoint. The source archive's acceptance metadata identifies the policy as `Pi_05_ZD_FutureAuxiliary` with fixed-future TCP supervision.
+
+The full videos preserve their original timing; the looping previews are excerpts, with reduced resolution and frame rate for web delivery. The player shows each recording's original success/failure outcome, including unsuccessful examples. Individual clips do not determine the aggregate results reported in the paper.
+
+`site/assets/motion/manifest.json` records each clip's duration, excerpt range, recorded outcome, score, and source-file SHA-256 hash. Internal filesystem locations and infrastructure details are excluded from the public repository.
+
+The opening uses six simultaneous, muted looping excerpts. Each opens a full-length controlled player. The library covers all nine categories and supports category filters. Reduced-motion preferences disable automatic playback; offscreen previews pause.

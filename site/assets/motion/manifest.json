@@ -1,0 +1,101 @@
+[
+  {
+    "id": "hang-mugs",
+    "kind": "historical_fixed_tcp_rollout",
+    "checkpointSteps": 60000,
+    "duration": 32.04,
+    "excerptStart": 4.165,
+    "excerptDuration": 13,
+    "recordedSuccess": false,
+    "recordedScore": 0.4,
+    "sourceSHA256": "be6a3a7efe85dd5c91bfb32ea08c17e3c376b142619886c1bd3b4efc59a46509"
+  },
+  {
+    "id": "arrange-numbers",
+    "kind": "historical_fixed_tcp_rollout",
+    "checkpointSteps": 60000,
+    "duration": 42.04,
+    "excerptStart": 5,
+    "excerptDuration": 13,
+    "recordedSuccess": false,
+    "recordedScore": 0.15,
+    "sourceSHA256": "be404bca162e538d41bf236ac07f4819cccdbb1c63599e45f10af97ffe703e36"
+  },
+  {
+    "id": "build-tower",
+    "kind": "historical_fixed_tcp_rollout",
+    "checkpointSteps": 60000,
+    "duration": 37.28,
+    "excerptStart": 4.846,
+    "excerptDuration": 13,
+    "recordedSuccess": true,
+    "recordedScore": 1.0,
+    "sourceSHA256": "fcdeb9bcc5ea88af91a26fd97b3d57513547bf1e38ba8866cb589c4b00e894ae"
+  },
+  {
+    "id": "deposit-coin",
+    "kind": "historical_fixed_tcp_rollout",
+    "checkpointSteps": 60000,
+    "duration": 12.04,
+    "excerptStart": 1.565,
+    "excerptDuration": 10.475,
+    "recordedSuccess": false,
+    "recordedScore": 0.2,
+    "sourceSHA256": "630f0944d2803badb7245a71cb64facac4b1c22b53053e72e40c829706040ecb"
+  },
+  {
+    "id": "insert-key",
+    "kind": "historical_fixed_tcp_rollout",
+    "checkpointSteps": 60000,
+    "duration": 12.04,
+    "excerptStart": 1.565,
+    "excerptDuration": 10.475,
+    "recordedSuccess": false,
+    "recordedScore": 0.15,
+    "sourceSHA256": "6b84f00b4b19ee2dcc5da23b1648648671941ae200c2041a1828ca2d8265b550"
+  },
+  {
+    "id": "insert-tubes",
+    "kind": "historical_fixed_tcp_rollout",
+    "checkpointSteps": 60000,
+    "duration": 20.04,
+    "excerptStart": 2.605,
+    "excerptDuration": 13,
+    "recordedSuccess": false,
+    "recordedScore": 0.2,
+    "sourceSHA256": "4ff2abd67fb4464d024da40ea305ece308ec56ac651f2e900d36a47e8994e5c5"
+  },
+  {
+    "id": "fasten-screws",
+    "kind": "historical_fixed_tcp_rollout",
+    "checkpointSteps": 60000,
+    "duration": 60.04,
+    "excerptStart": 5,
+    "excerptDuration": 13,
+    "recordedSuccess": true,
+    "recordedScore": 1.0,
+    "sourceSHA256": "d34c772187eb106ad787cdcaf7169d91c38fb82075cecc078e17934dfa85e6ba"
+  },
+  {
+    "id": "pour-balls",
+    "kind": "historical_fixed_tcp_rollout",
+    "checkpointSteps": 60000,
+    "duration": 14.76,
+    "excerptStart": 1.919,
+    "excerptDuration": 12.841,
+    "recordedSuccess": true,
+    "recordedScore": 1.0,
+    "sourceSHA256": "38e7e3e358699ed91589fd4dc533c6f1c423f8bcf0b224e4911cf54a73951114"
+  },
+  {
+    "id": "plug-charger",
+    "kind": "historical_fixed_tcp_rollout",
+    "checkpointSteps": 60000,
+    "duration": 16.04,
+    "excerptStart": 2.085,
+    "excerptDuration": 13,
+    "recordedSuccess": false,
+    "recordedScore": 0.0,
+    "sourceSHA256": "204c21eaa3dcd593f34e4989c518213c88db2d85fc8032573f6bd6dc9b427f98"
+  }
+]
